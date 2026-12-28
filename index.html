@@ -5,28 +5,44 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111111">
   <meta name="description" content="Central de gestão MARKETERIZZE">
-  <title>Gestão | MARKETERIZZE</title>
+  <title>Gestão</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+
+  <section id="loginScreen" class="login-screen">
+    <form id="loginForm" class="login-card">
+      <div class="login-brand"><span class="brand-symbol">m</span><span>GESTÃO</span></div>
+      <p class="eyebrow">ÁREA RESTRITA</p>
+      <h1>Aceder à <em>Gestão.</em></h1>
+      <p class="login-copy">Entra com a tua conta de administradora.</p>
+      <label for="loginEmail">E-mail</label>
+      <input id="loginEmail" type="email" autocomplete="username" required placeholder="teu@email.com">
+      <label for="loginPassword">Palavra-passe</label>
+      <input id="loginPassword" type="password" autocomplete="current-password" required placeholder="A tua palavra-passe">
+      <button class="button button-dark login-submit" id="loginSubmit" type="submit">Entrar</button>
+      <p id="loginMessage" class="login-message" role="status"></p>
+    </form>
+  </section>
+
   <aside class="sidebar" id="sidebar">
     <a class="brand" href="#" aria-label="MARKETERIZZE Gestão">
       <span class="brand-symbol">m</span>
-      <span class="brand-name">MARKETERIZZE<small>GESTÃO</small></span>
+      <span class="brand-name">GESTÃO</span>
     </a>
     <div class="workspace"><span class="workspace-dot"></span><span>Área de trabalho</span><span class="chevron">⌄</span></div>
     <nav class="main-nav" aria-label="Navegação principal">
       <p class="nav-caption">GERAL</p>
       <button class="nav-link active" data-view="overview"><span class="nav-icon">▦</span> Visão geral</button>
       <button class="nav-link" data-view="projects"><span class="nav-icon">▣</span> Projetos <span class="nav-count" id="projectNavCount">1</span></button>
-      <button class="nav-link" data-view="leads"><span class="nav-icon">♧</span> Contactos <span class="nav-count" id="leadNavCount">2</span></button>
+      <button class="nav-link" data-view="leads"><span class="nav-icon">♧</span> Contactos <span class="nav-count" id="leadNavCount">0</span></button>
       <button class="nav-link" data-view="analytics"><span class="nav-icon">↗</span> Estatísticas</button>
       <p class="nav-caption nav-spacer">GESTÃO</p>
       <button class="nav-link" data-view="integrations"><span class="nav-icon">⌘</span> Integrações</button>
       <button class="nav-link" data-view="settings"><span class="nav-icon">⚙</span> Configurações</button>
     </nav>
     <div class="sidebar-bottom">
-      <div class="user-card"><div class="avatar">M</div><div><strong>Administradora</strong><small>Conta principal</small></div><span class="more">•••</span></div>
+      <div class="user-card"><div class="avatar">M</div><div><strong>Administradora</strong><small>Conta principal</small></div><button class="more" id="sidebarLogout" title="Terminar sessão" aria-label="Terminar sessão">•••</button></div>
       <div class="sidebar-foot">MARKETERIZZE. Um convite à ação.</div>
     </div>
   </aside>
@@ -35,7 +51,7 @@
     <header class="topbar">
       <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu">☰</button>
       <div class="breadcrumb">MARKETERIZZE <span>/</span> <strong id="crumb">Visão geral</strong></div>
-      <div class="top-actions"><span class="status"><i></i> Sistema local</span><button class="icon-btn" title="Notificações">♧</button><div class="avatar small">M</div></div>
+      <div class="top-actions"><span class="status" id="connectionStatus"><i></i> A ligar...</span><button class="icon-btn" id="logoutButton" title="Terminar sessão" aria-label="Terminar sessão">↪</button><div class="avatar small">M</div></div>
     </header>
 
     <section class="view active-view" id="view-overview">
@@ -43,8 +59,8 @@
 
       <div class="metric-grid">
         <article class="metric-card"><div class="metric-top"><span>Projetos ativos</span><span class="metric-icon orange">▣</span></div><strong id="metricProjects">1</strong><small><b class="positive">+1</b> espaço para crescer</small></article>
-        <article class="metric-card"><div class="metric-top"><span>Contactos recebidos</span><span class="metric-icon">♧</span></div><strong id="metricLeads">2</strong><small>Em todos os projetos</small></article>
-        <article class="metric-card"><div class="metric-top"><span>Novos contactos</span><span class="metric-icon">✳</span></div><strong id="metricNew">2</strong><small>Aguardam primeiro contacto</small></article>
+        <article class="metric-card"><div class="metric-top"><span>Contactos recebidos</span><span class="metric-icon">♧</span></div><strong id="metricLeads">0</strong><small>Em todos os projetos</small></article>
+        <article class="metric-card"><div class="metric-top"><span>Novos contactos</span><span class="metric-icon">✳</span></div><strong id="metricNew">0</strong><small>Aguardam primeiro contacto</small></article>
         <article class="metric-card"><div class="metric-top"><span>Visitantes</span><span class="metric-icon">◉</span></div><strong class="metric-dash">—</strong><small>Configurar Analytics</small></article>
       </div>
 
@@ -59,10 +75,7 @@
 
         <section class="panel leads-summary">
           <div class="panel-heading"><div><p class="eyebrow">OPORTUNIDADES</p><h2>Contactos recentes</h2></div><button class="text-button" data-go="leads">Ver contactos ↗</button></div>
-          <div id="recentLeads">
-            <div class="lead-mini"><div class="lead-avatar">L</div><div class="lead-mini-info"><strong>Lucas</strong><small>MARKETERIZZE · Estratégia de marketing</small></div><span class="tag tag-new">Novo</span></div>
-            <div class="lead-mini"><div class="lead-avatar">S</div><div class="lead-mini-info"><strong>Sonio Lucas</strong><small>MARKETERIZZE · Estratégia de marketing</small></div><span class="tag tag-new">Novo</span></div>
-          </div>
+          <div id="recentLeads"><p class="data-message">A carregar contactos...</p></div>
         </section>
       </div>
 
@@ -71,18 +84,32 @@
 
     <section class="view" id="view-projects">
       <div class="page-heading"><div><p class="eyebrow">PORTFÓLIO DIGITAL</p><h1>Os teus <em>projetos.</em></h1><p class="subheading">Todos os sites e negócios acompanhados num só lugar.</p></div><button class="button button-dark" id="addProjectPage">＋ Novo projeto</button></div>
-      <div class="project-cards" id="projectCards"><article class="project-card"><div class="project-card-top"><div class="project-mark">M.</div><span class="tag tag-active">Ativo</span></div><h3>MARKETERIZZE</h3><p>Site institucional</p><div class="project-domain">marketerizze.com</div><div class="project-card-foot"><span>Contactos <b>2</b></span><button class="text-button" data-go="leads">Ver contactos ↗</button></div></article><button class="project-card project-add" id="addProjectCard"><span>＋</span><strong>Adicionar projeto</strong><small>Conecta outro site à tua central.</small></button></div>
+      <div class="project-cards" id="projectCards"><article class="project-card"><div class="project-card-top"><div class="project-mark">M.</div><span class="tag tag-active">Ativo</span></div><h3>MARKETERIZZE</h3><p>Site institucional</p><div class="project-domain">marketerizze.com</div><div class="project-card-foot"><span>Contactos <b id="projectLeadCount">0</b></span><button class="text-button" data-go="leads">Ver contactos ↗</button></div></article><button class="project-card project-add" id="addProjectCard"><span>＋</span><strong>Adicionar projeto</strong><small>Conecta outro site à tua central.</small></button></div>
     </section>
 
     <section class="view" id="view-leads">
       <div class="page-heading"><div><p class="eyebrow">RELACIONAMENTO COMERCIAL</p><h1>Gestão de <em>contactos.</em></h1><p class="subheading">Acompanha os pedidos recebidos por todos os teus projetos.</p></div><button class="button button-light" id="exportLeads">Exportar CSV ↓</button></div>
-      <div class="lead-stats"><div><span>Total de contactos</span><strong id="leadTotalPage">2</strong></div><div><span>Novos</span><strong id="leadNewPage">2</strong></div><div><span>Em contacto</span><strong>0</strong></div><div><span>Fechados</span><strong>0</strong></div></div>
-      <section class="panel table-panel"><div class="table-toolbar"><input id="leadSearch" type="search" placeholder="Pesquisar nome, empresa ou e-mail…"><select id="leadProjectFilter"><option value="">Todos os projetos</option><option>MARKETERIZZE</option></select><select id="leadStatusFilter"><option value="">Todos os estados</option><option>Novo</option><option>Em contato</option><option>Proposta enviada</option><option>Fechado</option><option>Perdido</option></select></div><div class="table-scroll"><table><thead><tr><th>Contacto</th><th>Projeto</th><th>Serviço</th><th>Data</th><th>Estado</th></tr></thead><tbody id="leadsTable"><tr><td><strong>Lucas</strong><small>minha empresa · soniolucasads@gmail.com</small></td><td>MARKETERIZZE</td><td>Estratégia de marketing</td><td>19/12/2026</td><td><span class="tag tag-new">Novo</span></td></tr><tr><td><strong>Sonio Lucas</strong><small>svsdvs · soniolucasads@gmail.com</small></td><td>MARKETERIZZE</td><td>Estratégia de marketing</td><td>19/12/2026</td><td><span class="tag tag-new">Novo</span></td></tr></tbody></table></div><p class="table-note">Os dados apresentados são exemplos de demonstração. A ligação à base de dados será configurada na próxima etapa.</p></section>
+      <div class="lead-stats"><div><span>Total de contactos</span><strong id="leadTotalPage">0</strong></div><div><span>Novos</span><strong id="leadNewPage">0</strong></div><div><span>Em contacto</span><strong id="leadInContactPage">0</strong></div><div><span>Fechados</span><strong id="leadClosedPage">0</strong></div></div>
+      <section class="panel table-panel"><div class="table-toolbar"><input id="leadSearch" type="search" placeholder="Pesquisar nome, empresa, e-mail ou telefone…"><select id="leadProjectFilter"><option value="">Todos os projetos</option><option value="MARKETERIZZE">MARKETERIZZE</option></select><select id="leadStatusFilter"><option value="">Todos os estados</option><option value="Novo" selected>Novo</option><option>Em contacto</option><option>Proposta enviada</option><option>Fechado</option><option>Cancelado</option></select></div><div class="table-scroll"><table class="leads-data-table"><thead><tr><th>Contacto</th><th>E-mail</th><th>Telefone</th><th>Projeto</th><th>Serviço</th><th>Data</th><th>Estado</th></tr></thead><tbody id="leadsTable"><tr><td colspan="7" class="empty">A carregar contactos...</td></tr></tbody></table></div><p class="table-note" id="leadsNote">Os contactos são consultados em tempo real a partir do Supabase.</p></section>
     </section>
 
     <section class="view" id="view-analytics">
-      <div class="page-heading"><div><p class="eyebrow">DESEMPENHO</p><h1>Estatísticas e <em>resultados.</em></h1><p class="subheading">Uma visão consolidada do desempenho dos teus projetos.</p></div></div>
-      <section class="panel empty-analytics"><div class="empty-icon">↗</div><h2>Vamos ligar os dados?</h2><p>As métricas de visitantes, páginas vistas, origem do tráfego e conversões serão apresentadas aqui após a integração com o Google Analytics 4 de cada site.</p><button class="button button-dark" data-go="integrations">Ver integrações</button></section>
+      <div class="page-heading"><div><p class="eyebrow">DESEMPENHO DIGITAL</p><h1>Dados que movem <em>decisões.</em></h1><p class="subheading">Acompanha o desempenho dos sites ligados à tua operação.</p></div><div class="analytics-period"><span class="period-dot"></span> Últimos 30 dias</div></div>
+      <div class="analytics-project-bar"><div class="analytics-project-mark">M.</div><div><strong>MARKETERIZZE</strong><small>marketerizze.com · Google Analytics 4</small></div><span class="tag tag-pending">A aguardar ligação da API</span></div>
+      <div class="analytics-metrics">
+        <article class="analytics-metric"><div class="analytics-metric-top"><span>Utilizadores</span><span class="analytics-symbol">◉</span></div><strong>—</strong><small>Visitantes únicos no período</small></article>
+        <article class="analytics-metric"><div class="analytics-metric-top"><span>Visualizações</span><span class="analytics-symbol">▤</span></div><strong>—</strong><small>Páginas visualizadas</small></article>
+        <article class="analytics-metric"><div class="analytics-metric-top"><span>Sessões</span><span class="analytics-symbol">↗</span></div><strong>—</strong><small>Visitas iniciadas no site</small></article>
+        <article class="analytics-metric"><div class="analytics-metric-top"><span>Novos utilizadores</span><span class="analytics-symbol">✳</span></div><strong>—</strong><small>Primeira visita identificada</small></article>
+      </div>
+      <div class="analytics-grid">
+        <section class="panel analytics-chart-panel"><div class="panel-heading"><div><p class="eyebrow">AQUISIÇÃO</p><h2>Visitas ao longo do tempo</h2></div><span class="chart-legend"><i></i> Utilizadores</span></div><div class="chart-placeholder"><div class="chart-grid-lines"><i></i><i></i><i></i><i></i></div><div class="chart-empty"><span class="chart-empty-icon">↗</span><strong>Os teus dados vão aparecer aqui</strong><small>Estamos a preparar a ligação segura ao Google Analytics.</small></div><div class="chart-axis"><span>Início do período</span><span>Hoje</span></div></div></section>
+        <section class="panel analytics-side-panel"><div class="panel-heading"><div><p class="eyebrow">DESCOBERTA</p><h2>Origem do tráfego</h2></div></div><div class="analytics-empty-list"><span class="source-icon">◎</span><strong>Sem dados disponíveis</strong><small>Os canais de aquisição serão apresentados após a integração.</small></div></section>
+      </div>
+      <div class="analytics-grid analytics-bottom-grid">
+        <section class="panel"><div class="panel-heading"><div><p class="eyebrow">CONTEÚDO</p><h2>Páginas mais visitadas</h2></div></div><div class="analytics-empty-row"><span>As páginas do site aparecerão aqui.</span><span>—</span></div></section>
+        <section class="panel"><div class="panel-heading"><div><p class="eyebrow">CONFIGURAÇÃO</p><h2>Próximo passo</h2></div><span class="tag tag-pending">Em preparação</span></div><p class="analytics-next-copy">A API do Google Analytics já está ativada. Falta concluir a autorização da conta de serviço para trazer os relatórios para esta área.</p><button class="text-button" data-go="integrations">Ver estado das integrações ↗</button></section>
+      </div>
     </section>
 
     <section class="view" id="view-integrations">
@@ -92,7 +119,7 @@
 
     <section class="view" id="view-settings">
       <div class="page-heading"><div><p class="eyebrow">PLATAFORMA</p><h1>Configurações.</h1><p class="subheading">Preferências da tua central de gestão.</p></div></div>
-      <section class="panel settings-panel"><h2>Perfil de administração</h2><p>O acesso será associado à tua conta de administradora do Supabase.</p><div class="settings-line"><span>Nome da plataforma</span><strong>MARKETERIZZE Gestão</strong></div><div class="settings-line"><span>Endereço planeado</span><strong>gestao.marketerizze.com</strong></div><div class="settings-line"><span>Ambiente atual</span><strong>Desenvolvimento local</strong></div></section>
+      <section class="panel settings-panel"><h2>Perfil de administração</h2><p>O acesso será associado à tua conta de administradora do Supabase.</p><div class="settings-line"><span>Nome da plataforma</span><strong>GESTÃO</strong></div><div class="settings-line"><span>Endereço planeado</span><strong>gestao.marketerizze.com</strong></div><div class="settings-line"><span>Ambiente atual</span><strong>Desenvolvimento local</strong></div></section>
     </section>
 
     <footer class="main-footer">MARKETERIZZE. Um convite à ação. <span>Central de gestão · 2026</span></footer>
@@ -101,6 +128,7 @@
   <dialog id="projectDialog" class="modal">
     <form method="dialog" id="projectForm"><div class="modal-heading"><div><p class="eyebrow">NOVO ESPAÇO</p><h2>Adicionar projeto</h2></div><button class="close-modal" value="cancel" aria-label="Fechar">×</button></div><label for="projectName">Nome do projeto</label><input id="projectName" required placeholder="Ex.: Projeto cliente"><label for="projectDomain">Domínio ou endereço do site</label><input id="projectDomain" placeholder="exemplo.com"><label for="projectType">Tipo de projeto</label><select id="projectType"><option>Website institucional</option><option>Loja online</option><option>Landing page</option><option>Outro</option></select><div class="modal-actions"><button class="button button-light" value="cancel">Cancelar</button><button class="button button-dark" id="saveProject" value="default">Adicionar projeto</button></div><p class="modal-note">Nesta versão inicial, o projeto fica guardado apenas nesta demonstração local. A persistência será ligada à base de dados depois.</p></form>
   </dialog>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="app.js"></script>
 </body>
 </html>
